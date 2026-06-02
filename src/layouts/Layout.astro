@@ -1,0 +1,194 @@
+---
+
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const {
+	title,
+	description = "Plataforma de productores de citricos de Oxkutzcab",
+} = Astro.props;
+
+---
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta name="description" content={description} />
+	<title> {title} Citricos Oxkutzcab</title>
+
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+</head>
+<body>
+	<slot />
+</body>
+</html>
+
+<style is:global>
+  :root {
+    --naranja:      #E87B1A;
+    --naranja-dk:   #c4660e;
+    --naranja-lt:   #FFF3E0;
+    --limon:        #9BBB27;
+    --limon-lt:     #F4F9E0;
+    --verde-hoja:   #3A6B35;
+    --tierra:       #5C3D1E;
+    --tierra-lt:    #F9F2EA;
+    --crema:        #FFFBF4;
+    --blanco:       #FFFFFF;
+    --gris-borde:   #E8DDD0;
+    --gris-texto:   #7A6A58;
+    --texto:        #2A1F14;
+ 
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body:    'Outfit', sans-serif;
+ 
+    --shadow-sm:  0 1px 4px rgba(90,60,20,0.08);
+    --shadow-md:  0 4px 20px rgba(90,60,20,0.10);
+    --shadow-lg:  0 8px 40px rgba(90,60,20,0.14);
+ 
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 24px;
+    --radius-xl: 40px;
+ 
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 40px;
+    --space-2xl: 64px;
+  }
+ 
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+ 
+  html { scroll-behavior: smooth; }
+ 
+  body {
+    font-family: var(--font-body);
+    background: var(--crema);
+    color: var(--texto);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+ 
+  img {
+    max-width: 100%;
+    display: block;
+  }
+ 
+  a { color: inherit; text-decoration: none; }
+ 
+  .display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.1;
+  }
+ 
+  .display-italic {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: 11px 24px;
+    border-radius: var(--radius-lg);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+ 
+  .btn-primary {
+    background: var(--naranja);
+    color: var(--blanco);
+  }
+  .btn-primary:hover {
+    background: var(--naranja-dk);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+ 
+  .btn-outline {
+    background: transparent;
+    color: var(--verde-hoja);
+    border: 1.5px solid var(--verde-hoja);
+  }
+  .btn-outline:hover {
+    background: var(--limon-lt);
+  }
+ 
+  .btn-ghost {
+    background: transparent;
+    color: var(--gris-texto);
+    border: 0.5px solid var(--gris-borde);
+  }
+  .btn-ghost:hover {
+    border-color: var(--texto);
+    color: var(--texto);
+  }
+ 
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+  }
+ 
+  .badge-naranja {
+    background: var(--naranja-lt);
+    color: var(--naranja-dk);
+    border: 0.5px solid #F5C68A;
+  }
+ 
+  .badge-verde {
+    background: var(--limon-lt);
+    color: var(--verde-hoja);
+    border: 0.5px solid #C9DC8A;
+  }
+ 
+  .container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 var(--space-lg);
+  }
+ 
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+ 
+  .fade-up {
+    animation: fadeUp 0.6s ease both;
+  }
+  @media (max-width: 768px) {
+    :root {
+      --space-xl:  24px;
+      --space-2xl: 40px;
+    }
+  }
+</style>

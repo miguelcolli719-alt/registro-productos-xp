@@ -1,0 +1,181 @@
+---
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = "/" } = Astro.props;
+
+const links = [
+  { href: "/",                label: "Inicio"      },
+  { href: "/catalogo",        label: "Catalogo"    },
+  { href: "/productores",     label: "Productores" },
+  { href: "/nosotros",        label: "Nosotros"    },
+];
+---
+
+<header class="navbar">
+  <div class="container navbar__inner">
+
+    <a href="/" class="navbar__logo">
+      <span class="navbar__logo-text">
+        Citricos<em>Oxkutzcab</em>
+      </span>
+    </a>
+
+    <nav class="navbar__links" aria-label="Navegacion principal">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class:list={["navbar__link", { "navbar__link--active": currentPath === link.href }]}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <a href="/registro-productos" class="btn btn-primary navbar__cta">
+      Registrar producto
+    </a>
+
+    <button class="navbar__hamburger" id="menu-btn" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+  </div>
+
+  <div class="navbar__mobile" id="mobile-menu" aria-hidden="true">
+    {links.map((link) => (
+      <a href={link.href} class="navbar__mobile-link">{link.label}</a>
+    ))}
+    <a href="/registro-productos" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px;">
+      Registrar producto
+    </a>
+  </div>
+</header>
+
+<style>
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 251, 244, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--gris-borde);
+  }
+
+  .navbar__inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    height: 60px;
+  }
+
+  .navbar__logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .navbar__logo-icon {
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .navbar__logo-text {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--tierra);
+    letter-spacing: -0.3px;
+  }
+
+  .navbar__logo-text em {
+    font-style: italic;
+    color: var(--naranja);
+  }
+
+  .navbar__links {
+    display: flex;
+    gap: var(--space-md);
+    margin-left: auto;
+  }
+
+  .navbar__link {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--gris-texto);
+    padding: 4px 2px;
+    border-bottom: 1.5px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .navbar__link:hover,
+  .navbar__link--active {
+    color: var(--texto);
+    border-bottom-color: var(--naranja);
+  }
+
+  .navbar__cta {
+    font-size: 13px;
+    padding: 8px 18px;
+    flex-shrink: 0;
+  }
+
+  .navbar__hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    margin-left: auto;
+  }
+
+  .navbar__hamburger span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: var(--texto);
+    border-radius: 2px;
+    transition: all 0.25s;
+  }
+
+  .navbar__mobile {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px var(--space-lg) 16px;
+    border-top: 0.5px solid var(--gris-borde);
+    background: var(--crema);
+  }
+
+  .navbar__mobile-link {
+    font-size: 15px;
+    color: var(--texto);
+    padding: 10px 0;
+    border-bottom: 0.5px solid var(--gris-borde);
+  }
+
+  @media (max-width: 768px) {
+    .navbar__links,
+    .navbar__cta { display: none; }
+
+    .navbar__hamburger { display: flex; }
+
+    .navbar__mobile.is-open { display: flex; }
+  }
+</style>
+
+<script>
+  const btn  = document.getElementById("menu-btn")!;
+  const menu = document.getElementById("mobile-menu")!;
+
+  btn.addEventListener("click", () => {
+    const open = menu.classList.toggle("is-open");
+    btn.setAttribute("aria-expanded", String(open));
+    menu.setAttribute("aria-hidden", String(!open));
+  });
+</script>

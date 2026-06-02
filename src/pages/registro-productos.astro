@@ -1,0 +1,692 @@
+---
+import Layout  from "../layouts/Layout.astro";
+import Navbar  from "../components/navbar.astro";
+import Footer  from "../components/footer.astro";
+
+import { categorias } from "../data/productos";
+
+const unidades = [
+  { value: "kg",      label: "por kilogramo" },
+  { value: "pieza",   label: "por pieza"     },
+  { value: "caja",    label: "por caja"      },
+  { value: "docena",  label: "por docena"    },
+  { value: "costal",  label: "por costal"    },
+];
+
+const entregas = ["Inmediata", "1–3 dias", "1 semana", "Por encargo"];
+
+const tags = ["organico", "artesanal", "sin agroquimicos", "local", "sin conservadores", "tradicional"];
+---
+
+<Layout title="Registrar producto" description="Registra tus cítricos en la plataforma de Tekax">
+
+  <Navbar currentPath="/registro-producto" />
+
+  <main class="reg-page">
+    <div class="container">
+      <header class="reg-header fade-up">
+        <span class="badge badge-naranja">Productor</span>
+        <h1 class="reg-header__title display">Registrar producto</h1>
+        <p class="reg-header__sub">
+          Completa la informacion para que los compradores encuentren tus citricos
+        </p>
+      </header>
+      <div class="steps fade-up" role="list" aria-label="Pasos del registro">
+        <div class="step step--done" role="listitem">
+          <span class="step__num" aria-hidden="true">✓</span>
+          <span class="step__label">Tu perfil</span>
+        </div>
+        <div class="step step--active" role="listitem" aria-current="step">
+          <span class="step__num">2</span>
+          <span class="step__label">Producto</span>
+        </div>
+        <div class="step" role="listitem">
+          <span class="step__num">3</span>
+          <span class="step__label">Contacto</span>
+        </div>
+      </div>
+      <form id="form-registro" class="reg-form fade-up" novalidate aria-label="Formulario de registro de producto">
+
+        <fieldset class="card">
+          <legend class="card__title">Informacion basica</legend>
+
+          <div class="field">
+            <label class="field__label" for="nombre">
+              Nombre del producto <span class="field__req" aria-label="requerido">*</span>
+            </label>
+            <input
+              class="field__input"
+              type="text"
+              id="nombre"
+              name="nombre"
+              placeholder="Ej. Naranja Valencia orgánica"
+              required
+              maxlength="80"
+              autocomplete="off"
+            />
+            <p class="field__hint" id="nombre-hint">Maximo 80 caracteres</p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="categoria">
+              Tipo de cítrico <span class="field__req" aria-label="requerido">*</span>
+            </label>
+            <select class="field__input" id="categoria" name="categoria" required>
+              <option value="">Selecciona el tipo</option>
+              {categorias.map((c) => (
+                <option value={c.value}> {c.label}</option>
+              ))}
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="descripcion">Descripción</label>
+            <textarea
+              class="field__input field__textarea"
+              id="descripcion"
+              name="descripcion"
+              placeholder="Describe tus cítricos: variedad, cultivo, sabor, usos recomendados..."
+              rows="3"
+              maxlength="300"
+            ></textarea>
+            <p class="field__hint">
+              <span id="desc-count">0</span>/300 caracteres
+            </p>
+          </div>
+
+          <div class="field">
+            <p class="field__label" id="tags-label">Caracteristicas</p>
+            <div class="chips" role="group" aria-labelledby="tags-label">
+              {tags.map((tag) => (
+                <button
+                  type="button"
+                  class="chip"
+                  data-tag={tag}
+                  aria-pressed="false"
+                >
+                  {tag}
+                </button>
+              ))}
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend class="card__title"> Foto del producto</legend>
+
+          <div
+            class="upload-zone"
+            id="upload-zone"
+            role="button"
+            tabindex="0"
+            aria-label="Zona para subir foto del producto"
+          >
+            <input
+              type="file"
+              id="imagen"
+              name="imagen"
+              accept="image/jpeg,image/png,image/webp"
+              aria-describedby="upload-hint"
+              class="upload-zone__input"
+            />
+            <div class="upload-zone__content" id="upload-content">
+              <span class="upload-zone__icon" aria-hidden="true">🖼️</span>
+              <p class="upload-zone__text">Toca para subir una foto</p>
+              <p class="upload-zone__sub" id="upload-hint">JPG, PNG o WebP · Max. 5 MB</p>
+            </div>
+            <img
+              class="upload-zone__preview"
+              id="img-preview"
+              src=""
+              alt="Vista previa de la imagen del producto"
+            />
+          </div>
+
+          <p class="field__hint" style="margin-top: 8px;">
+            Foto con buena luz, fondo blanco o natural. Una buena foto aumenta las consultas.
+          </p>
+        </fieldset>
+        <fieldset class="card">
+          <legend class="card__title">Precio y disponibilidad</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label class="field__label" for="precio">
+                Precio <span class="field__req" aria-label="requerido">*</span>
+              </label>
+              <div class="price-wrap">
+                <span class="price-wrap__prefix" aria-hidden="true">MXN $</span>
+                <input
+                  class="field__input price-wrap__input"
+                  type="number"
+                  id="precio"
+                  name="precio"
+                  placeholder="0"
+                  min="1"
+                  step="0.5"
+                  required
+                  aria-describedby="precio-hint"
+                />
+              </div>
+              <p class="field__hint" id="precio-hint">Precio al publico</p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="unidad">
+                Unidad <span class="field__req" aria-label="requerido">*</span>
+              </label>
+              <select class="field__input" id="unidad" name="unidad" required>
+                {unidades.map((u) => (
+                  <option value={u.value}>{u.label}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label class="field__label" for="stock">Stock disponible</label>
+              <input
+                class="field__input"
+                type="number"
+                id="stock"
+                name="stock"
+                placeholder="Ej. 200"
+                min="0"
+              />
+              <p class="field__hint">Deja vacio si es produccion continua</p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="entrega">Tiempo de entrega</label>
+              <select class="field__input" id="entrega" name="entrega">
+                {entregas.map((e) => (
+                  <option value={e}>{e}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+        </fieldset>
+        <div class="card preview-card" aria-live="polite" aria-label="Vista previa del producto">
+          <p class="card__title">Vista previa en el catalogo</p>
+          <div class="preview">
+            <div class="preview__thumb" id="preview-thumb">
+              <img id="preview-img" src="" alt="" aria-hidden="true" />
+              <span id="preview-emoji" aria-hidden="true">🍊</span>
+            </div>
+            <div class="preview__info">
+              <p class="preview__nombre" id="preview-nombre">Tu producto</p>
+              <p class="preview__cat"   id="preview-cat">Tipo · Productor local</p>
+            </div>
+            <p class="preview__precio" id="preview-precio">$0 / kg</p>
+          </div>
+          <p class="field__hint" style="text-align:center;margin-top:8px;">
+            Así veran tu producto los compradores
+          </p>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" id="btn-borrador">
+            Guardar borrador
+          </button>
+          <button type="submit" class="btn btn-primary">
+            Publicar producto
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="alert" aria-live="assertive"></div>
+
+  <Footer />
+
+</Layout>
+
+<style>
+  .reg-page {
+    padding: var(--space-2xl) 0;
+    min-height: calc(100vh - 60px);
+  }
+
+  .reg-header {
+    max-width: 560px;
+    margin-bottom: var(--space-xl);
+  }
+
+  .reg-header__title {
+    font-size: clamp(24px, 4vw, 36px);
+    color: var(--tierra);
+    margin: 10px 0 6px;
+  }
+
+  .reg-header__sub {
+    font-size: 14px;
+    color: var(--gris-texto);
+    font-weight: 300;
+  }
+  .steps {
+    display: flex;
+    border: 0.5px solid var(--gris-borde);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    margin-bottom: var(--space-lg);
+    max-width: 420px;
+  }
+
+  .step {
+    flex: 1;
+    padding: 10px 12px;
+    text-align: center;
+    font-size: 12px;
+    border-right: 0.5px solid var(--gris-borde);
+    background: var(--tierra-lt);
+    color: var(--gris-texto);
+  }
+
+  .step:last-child { border-right: none; }
+
+  .step--done  { background: #E8F5EE; color: var(--verde-hoja); }
+  .step--active { background: var(--naranja); color: var(--blanco); }
+
+  .step__num  { font-weight: 600; font-size: 14px; display: block; }
+  .step__label { font-size: 11px; }
+
+  .reg-form {
+    max-width: 620px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .card {
+    background: var(--blanco);
+    border: 0.5px solid var(--gris-borde);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  fieldset.card { border: 0.5px solid var(--gris-borde); }
+
+  .card__title {
+    font-size: 14px;
+    font-weight: 500;
+    padding-bottom: var(--space-md);
+    margin-bottom: var(--space-md);
+    border-bottom: 0.5px solid var(--gris-borde);
+    display: block;
+    color: var(--tierra);
+  }
+
+  /* ── Fields ── */
+  .field { margin-bottom: var(--space-md); }
+  .field:last-child { margin-bottom: 0; }
+
+  .field__label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--gris-texto);
+    margin-bottom: 5px;
+    letter-spacing: 0.3px;
+  }
+
+  .field__req { color: var(--naranja); }
+
+  .field__input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 0.5px solid var(--gris-borde);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-family: var(--font-body);
+    background: var(--blanco);
+    color: var(--texto);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+  }
+
+  .field__input:focus {
+    outline: none;
+    border-color: var(--naranja);
+    box-shadow: 0 0 0 3px rgba(232,123,26,0.12);
+  }
+
+  .field__input.error {
+    border-color: #e53e3e;
+    box-shadow: 0 0 0 3px rgba(229,62,62,0.1);
+  }
+
+  .field__textarea {
+    resize: vertical;
+    min-height: 80px;
+    line-height: 1.6;
+  }
+
+  .field__hint {
+    font-size: 11px;
+    color: var(--gris-texto);
+    margin-top: 4px;
+    font-weight: 300;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+  }
+
+
+  .price-wrap {
+    display: flex;
+  }
+
+  .price-wrap__prefix {
+    padding: 10px 10px;
+    border: 0.5px solid var(--gris-borde);
+    border-right: none;
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+    background: var(--tierra-lt);
+    color: var(--gris-texto);
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .price-wrap__input {
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0 !important;
+    flex: 1;
+  }
+
+  /* ── Upload ── */
+  .upload-zone {
+    position: relative;
+    border: 1.5px dashed var(--gris-borde);
+    border-radius: var(--radius-md);
+    padding: 32px 16px;
+    text-align: center;
+    cursor: pointer;
+    background: var(--tierra-lt);
+    transition: border-color 0.2s, background 0.2s;
+    overflow: hidden;
+  }
+
+  .upload-zone:hover,
+  .upload-zone:focus-within,
+  .upload-zone.drag-over {
+    border-color: var(--naranja);
+    background: var(--naranja-lt);
+  }
+
+  .upload-zone__input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .upload-zone__icon  { font-size: 28px; display: block; margin-bottom: 6px; }
+  .upload-zone__text  { font-size: 13px; color: var(--gris-texto); }
+  .upload-zone__sub   { font-size: 11px; color: #bbb; margin-top: 3px; }
+
+  .upload-zone__preview {
+    display: none;
+    width: 100%;
+    max-height: 180px;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+    margin-top: var(--space-md);
+  }
+
+  /* ── Chips ── */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .chip {
+    padding: 6px 14px;
+    border: 0.5px solid var(--gris-borde);
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    background: var(--tierra-lt);
+    color: var(--gris-texto);
+    font-family: var(--font-body);
+    transition: all 0.15s;
+  }
+
+  .chip[aria-pressed="true"] {
+    background: var(--naranja-lt);
+    border-color: var(--naranja);
+    color: var(--naranja-dk);
+    font-weight: 500;
+  }
+
+  .preview {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    background: var(--tierra-lt);
+    border: 0.5px solid var(--gris-borde);
+    border-radius: var(--radius-sm);
+    padding: var(--space-md);
+  }
+
+  .preview__thumb {
+    width: 56px;
+    height: 56px;
+    background: var(--naranja-lt);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .preview__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+  }
+
+  .preview__info { flex: 1; }
+
+  .preview__nombre {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--tierra);
+    margin-bottom: 2px;
+  }
+
+  .preview__cat {
+    font-size: 11px;
+    color: var(--gris-texto);
+    font-style: italic;
+  }
+
+  .preview__precio {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--verde-hoja);
+    flex-shrink: 0;
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--verde-hoja);
+    color: var(--blanco);
+    padding: 12px 24px;
+    border-radius: var(--radius-lg);
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 200;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .toast--show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (max-width: 480px) {
+    .field-row { grid-template-columns: 1fr; }
+    .steps { max-width: 100%; }
+    .form-actions { flex-direction: column-reverse; }
+    .form-actions .btn { width: 100%; justify-content: center; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>(".chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const pressed = chip.getAttribute("aria-pressed") === "true";
+      chip.setAttribute("aria-pressed", String(!pressed));
+    });
+  });
+
+  const descTA   = document.getElementById("descripcion") as HTMLTextAreaElement;
+  const descCount = document.getElementById("desc-count")!;
+  descTA.addEventListener("input", () => {
+    descCount.textContent = String(descTA.value.length);
+  });
+  const nombreInput   = document.getElementById("nombre")   as HTMLInputElement;
+  const precioInput   = document.getElementById("precio")   as HTMLInputElement;
+  const unidadSelect  = document.getElementById("unidad")   as HTMLSelectElement;
+  const catSelect     = document.getElementById("categoria") as HTMLSelectElement;
+
+  const previewNombre = document.getElementById("preview-nombre")!;
+  const previewCat    = document.getElementById("preview-cat")!;
+  const previewPrecio = document.getElementById("preview-precio")!;
+
+  function updatePreview() {
+    previewNombre.textContent = nombreInput.value.trim() || "Tu producto";
+    const precio = precioInput.value ? `$${parseFloat(precioInput.value).toFixed(0)}` : "$0";
+    previewPrecio.textContent = `${precio} / ${unidadSelect.value}`;
+    const catVal = catSelect.value;
+    const catLabel = catSelect.options[catSelect.selectedIndex]?.text || "Tipo";
+    previewCat.textContent = `${catLabel} · Productor local`;
+  }
+
+  nombreInput.addEventListener("input", updatePreview);
+  precioInput.addEventListener("input", updatePreview);
+  unidadSelect.addEventListener("change", updatePreview);
+  catSelect.addEventListener("change", updatePreview);
+
+  // ── Upload de imagen ──
+  const fileInput   = document.getElementById("imagen")    as HTMLInputElement;
+  const imgPreview  = document.getElementById("img-preview") as HTMLImageElement;
+  const previewImg  = document.getElementById("preview-img") as HTMLImageElement;
+  const zone        = document.getElementById("upload-zone")!;
+
+  fileInput.addEventListener("change", (e) => {
+    const file = (e.target as HTMLInputElement).files?.[0];
+    if (!file) return;
+
+    if (file.size > 5 * 1024 * 1024) {
+      showToast("La imagen supera 5 MB");
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const src = ev.target?.result as string;
+      imgPreview.src = src;
+      imgPreview.style.display = "block";
+      previewImg.src = src;
+      previewImg.style.display = "block";
+      document.getElementById("upload-content")!.style.display = "none";
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Drag & drop
+  zone.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    zone.classList.add("drag-over");
+  });
+  zone.addEventListener("dragleave", () => zone.classList.remove("drag-over"));
+  zone.addEventListener("drop", (e: DragEvent) => {
+    e.preventDefault();
+    zone.classList.remove("drag-over");
+    const file = e.dataTransfer?.files[0];
+    if (file?.type.startsWith("image/")) {
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      fileInput.files = dt.files;
+      fileInput.dispatchEvent(new Event("change"));
+    }
+  });
+
+  function showToast(msg: string, duration = 3000) {
+    const t = document.getElementById("toast")!;
+    t.textContent = msg;
+    t.classList.add("toast--show");
+    setTimeout(() => t.classList.remove("toast--show"), duration);
+  }
+
+  document.getElementById("btn-borrador")!.addEventListener("click", () => {
+    showToast("Borrador guardado");
+  });
+
+  document.getElementById("form-registro")!.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const nombre   = nombreInput.value.trim();
+    const precio   = parseFloat(precioInput.value);
+    const categoria = catSelect.value;
+
+    if (!nombre) {
+      nombreInput.classList.add("error");
+      nombreInput.focus();
+      showToast("Ingresa el nombre del producto");
+      return;
+    }
+    if (!precio || precio <= 0) {
+      precioInput.classList.add("error");
+      precioInput.focus();
+      showToast("Ingresa un precio valido");
+      return;
+    }
+    if (!categoria) {
+      catSelect.classList.add("error");
+      catSelect.focus();
+      showToast("Selecciona el tipo de citrico");
+      return;
+    }
+    showToast("Producto registrado con exito", 2500);
+    setTimeout(() => { window.location.href = "/"; }, 2500);
+  });
+
+  [nombreInput, precioInput, catSelect].forEach((el) => {
+    el.addEventListener("input", () => el.classList.remove("error"));
+  });
+</script>
+
+</Layout>
